@@ -64,8 +64,11 @@ jobs:
       # free of these AIO-bundled modules. Resolution is served from the
       # committed cache in spec/vendored_modules/ (no GitHub API call at run
       # time).
+      #
+      # The script runs onceover again if it could not fetch a module from
+      # GitHub, which fails now and then. Other failures are not tried again.
       - name: Run onceover
-        run: bundle exec onceover run spec --auto_vendored
+        run: scripts/onceover-retry.sh run spec --auto_vendored
 
   catalog_diff:
     name: Catalog diff
@@ -93,7 +96,7 @@ jobs:
       # compile or a file has a source that isn't in any module. Changes alone
       # don't fail the job; they are for the reviewer to read.
       - name: Compare catalogs with the base branch
-        run: bundle exec onceover run catalog_diff --from "origin/$GITHUB_BASE_REF" --auto_vendored
+        run: scripts/onceover-retry.sh run catalog_diff --from "origin/$GITHUB_BASE_REF" --auto_vendored
 
       - name: Show the changes on the page of the workflow run
         if: ${{ !cancelled() }}
