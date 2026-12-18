@@ -163,6 +163,18 @@ only. The committed cache in [spec/vendored_modules/](spec/vendored_modules/)
 lets that work without a GitHub API call at run time; regenerate it with
 `bundle exec rake generate_vendor_cache` when the Puppet version changes.
 
+On a pull request, CI also shows what the change does to those catalogs. The
+`Catalog diff` job compiles the same test matrix from the base branch and from
+the pull request with
+[onceover-catalog_diff](https://github.com/miharp/onceover-catalog_diff), and
+lists every resource that is added, removed or changed on the page of the
+workflow run. Changes don't fail the job. To see them before you push, commit
+your change and run:
+
+```bash
+bundle exec onceover run catalog_diff --from production --auto_vendored
+```
+
 ### 3. Acceptance tests — Beaker
 
 Compilation is not application. Beaker provisions a real node, installs
