@@ -17,7 +17,7 @@ group :test do
   # Shows what a pull request changes in the compiled catalogs (the catalog_diff
   # job in CI). Catalog Diff is a module, not a published gem, so Bundler loads
   # it from Git and needs the version.
-  gem 'onceover-catalog_diff', git: 'https://github.com/miharp/onceover-catalog_diff', tag: 'v0.2.0'
+  gem 'onceover-catalog_diff', '~> 0.2'
   gem 'puppet-catalog_diff', '5.0.0', git: 'https://github.com/voxpupuli/puppet-catalog_diff', tag: 'v5.0.0', require: false
 
   # hiera.yaml uses the eyaml backend; rspec-puppet loads the encryptor during
