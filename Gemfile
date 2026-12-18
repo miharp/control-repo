@@ -12,7 +12,13 @@ group :test do
   # add the 'puppet' gem: it also ships lib/puppet and would shadow OpenVox.
   gem 'openvox', ENV.fetch('OPENVOX_GEM_VERSION', '~> 8.0'), require: false
 
-  gem 'onceover', '~> 5.0', require: false
+  gem 'onceover', '~> 6.0', require: false
+
+  # Shows what a pull request changes in the compiled catalogs (the catalog_diff
+  # job in CI). Catalog Diff is a module, not a published gem, so Bundler loads
+  # it from Git and needs the version.
+  gem 'onceover-catalog_diff', '~> 0.2'
+  gem 'puppet-catalog_diff', '5.0.0', git: 'https://github.com/voxpupuli/puppet-catalog_diff', tag: 'v5.0.0', require: false
 
   # hiera.yaml uses the eyaml backend; rspec-puppet loads the encryptor during
   # compilation. Throwaway keys are generated at test time (see spec/spec_helper.rb).
