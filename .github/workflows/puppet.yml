@@ -67,6 +67,38 @@ jobs:
       - name: Run onceover
         run: bundle exec onceover run spec --auto_vendored
 
+  catalog_diff:
+    name: Catalog diff
+    # Compares the pull request with its base branch, so there is nothing to
+    # compare on a push to production.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the base branch is needed, too
+
+      - name: Read Ruby version
+        id: ruby-version
+        run: echo "version=$(cat .ruby-version)" >> "$GITHUB_OUTPUT"
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ steps.ruby-version.outputs.version }}
+          bundler-cache: true
+
+      # Compiles the onceover test matrix from the base branch and from the
+      # pull request, and compares the catalogs. Fails if a role doesn't
+      # compile or a file has a source that isn't in any module. Changes alone
+      # don't fail the job; they are for the reviewer to read.
+      - name: Compare catalogs with the base branch
+        run: bundle exec onceover run catalog_diff --from "origin/$GITHUB_BASE_REF" --auto_vendored
+
+      - name: Show the changes on the page of the workflow run
+        if: ${{ !cancelled() }}
+        run: cat .onceover/catalog_diff/summary.md >> "$GITHUB_STEP_SUMMARY"
+
   acceptance:
     name: Beaker ${{ matrix.setfile }}
     runs-on: ubuntu-latest

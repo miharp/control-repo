@@ -94,6 +94,17 @@ them into Onceover's *temporary* Puppetfile only. The committed cache in
 regenerate it with `bundle exec rake generate_vendor_cache` if the Puppet
 version changes.
 
+On pull requests, the `Catalog diff` job in the same workflow compiles the test
+matrix from the base branch and from the pull request with
+[onceover-catalog_diff](https://github.com/miharp/onceover-catalog_diff) and
+shows the catalog changes on the page of the workflow run. It fails if a role
+doesn't compile or a file `source` is missing from the modules, not on changes.
+Locally, commit first, then:
+
+```bash
+bundle exec onceover run catalog_diff --from production --auto_vendored
+```
+
 ### Acceptance Testing with Beaker
 
 [Beaker](https://github.com/voxpupuli/beaker) (via `voxpupuli-acceptance`)
