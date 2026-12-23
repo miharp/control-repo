@@ -4,7 +4,7 @@
 profile::openvox_server::version: '8.19.0'
 
 # Pin OpenVoxView application version
-profile::openvoxview::version: '1.4.0'
+profile::openvoxview::version: '1.9.0'
 
 # Pin OpenVox GUI release (git tag without the leading 'v'). The admin
 # password lives in nodes/puppet.example.com.eyaml. From 3.14.2 the installer
