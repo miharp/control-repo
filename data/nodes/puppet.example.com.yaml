@@ -15,12 +15,15 @@ profile::openvox_server::version: '9.3.0'
 profile::openvoxview::version: '1.4.0'
 
 # Pin OpenVox GUI release (git tag without the leading 'v'). The admin
-# password lives in nodes/puppet.example.com.eyaml. 3.14.2 is the stable after
-# 3.14.0: its installer now copies the openvox_enc Bolt plugin itself (fixes
-# cvquesty/openvox-gui#102; openvox_gui >= 0.4.1 still installs it for older
-# releases, and the two agree on content), and it needs Python >= 3.11, which
-# EL10 ships as 3.12.
-profile::openvox_gui::version: '3.14.2'
+# password lives in nodes/puppet.example.com.eyaml. From 3.14.2 the installer
+# copies the openvox_enc Bolt plugin itself (fixes cvquesty/openvox-gui#102;
+# openvox_gui >= 0.4.1 still installs it for older releases, and the two agree
+# on content) and needs Python >= 3.11, which EL10 ships as 3.12. 3.15.0 adds
+# backups and VMware provisioning: its installer also sets up
+# openvox-gui-provisioner.service and puts the service user in the bolt group.
+# The nightly openvox-gui-backup.timer is only installed with the package
+# mirror (CONFIGURE_PKG_REPO), which the openvox_gui module leaves off.
+profile::openvox_gui::version: '3.15.0'
 
 # The OpenVox GUI installer owns /etc/sudoers.d/openvox-gui-users (~50 rules
 # for CA, Bolt, r10k, and log access). Keep profile::base's sudo purge from
