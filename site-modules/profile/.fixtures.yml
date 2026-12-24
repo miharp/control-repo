@@ -3,10 +3,10 @@ fixtures:
   repositories:
     openvoxdb:
       repo: "https://github.com/voxpupuli/puppet-openvoxdb.git"
-      ref: "v9.2.0"
+      ref: "v9.5.0"
     openvoxview:
       repo: "https://github.com/voxpupuli/puppet-openvoxview.git"
-      ref: "v1.3.0"
+      ref: "v1.5.0"
     openvox_gui:
       repo: "https://github.com/miharp/puppet-openvox_gui.git"
       ref: "v0.4.2"
@@ -16,57 +16,57 @@ fixtures:
   forge_modules:
     openvox_server:
       repo: miharp/openvox_server
-      ref: 0.1.1
+      ref: 0.1.2
     openvox_agent:
       repo: miharp/openvox_agent
-      ref: 0.2.0
+      ref: 0.3.0
     openvox_tune:
       repo: miharp/openvox_tune
-      ref: 0.1.0
+      ref: 0.2.0
     hocon:
       repo: puppetlabs/hocon
-      ref: 2.0.0
+      ref: 3.0.0
     inifile:
       repo: puppetlabs/inifile
-      ref: 6.5.0
+      ref: 6.6.1
     stdlib:
       repo: puppetlabs/stdlib
-      ref: 9.7.0
+      ref: 10.2.0
     chrony:
       repo: puppet/chrony
-      ref: 5.0.0
+      ref: 6.0.0
     firewall:
       repo: puppetlabs/firewall
       ref: 8.6.0
     sudo:
       repo: saz/sudo
-      ref: 10.0.1
+      ref: 11.0.0
     concat:
       repo: puppetlabs/concat
       ref: 10.1.0
     yum:
       repo: puppet/yum
-      ref: 8.3.0
+      ref: 8.5.2
     apt:
       repo: puppetlabs/apt
-      ref: 11.4.0
+      ref: 11.5.0
     postgresql:
       repo: puppetlabs/postgresql
-      ref: 10.7.0
+      ref: 10.9.0
     archive:
       repo: puppet/archive
-      ref: 8.1.0
+      ref: 9.0.0
     systemd:
       repo: puppet/systemd
-      ref: 10.2.0
+      ref: 11.1.0
     vcsrepo:
       repo: puppetlabs/vcsrepo
       ref: 8.0.0
     cron_core:
       repo: puppetlabs/cron_core
-      ref: 2.0.2
+      ref: 2.1.0
     yumrepo_core:
       repo: puppetlabs/yumrepo_core
-      ref: 3.0.1
+      ref: 3.1.0
   symlinks:
     profile: "#{source_dir}"
